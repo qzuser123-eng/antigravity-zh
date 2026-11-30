@@ -1,0 +1,68 @@
+name: check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Shell 脚本语法
+        run: for f in *.sh; do bash -n "$f"; done
+
+      - name: JavaScript 语法
+        run: |
+          for f in src/*.js; do node --check "$f"; done
+          node --check src/inject.mjs
+
+      - name: 翻译文件是合法 JSON
+        run: for f in translations/*.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))"; done
+
+      - name: PowerShell 脚本语法
+        shell: pwsh
+        run: |
+          $bad = 0
+          foreach ($f in Get-ChildItem windows/*.ps1) {
+            $t = $null; $e = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$t, [ref]$e)
+            foreach ($x in $e) { Write-Host "$($f.Name):$($x.Extent.StartLineNumber) $($x.Message)"; $bad++ }
+          }
+          if ($bad) { exit 1 }
+
+      - name: Windows 脚本带 BOM（中文 Windows 的 PowerShell 5.1 需要）
+        run: for f in windows/*.ps1; do head -c3 "$f" | od -An -tx1 | grep -q 'ef bb bf' || { echo "$f 缺少 BOM"; exit 1; }; done
+
+      - name: 自带词库的翻译引擎通过安全检查
+        run: |
+          ! grep -q -E '\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|require|ipcRenderer|contextBridge|eval|importScripts)\b' \
+            vendor/antigravity-cn-community/dom-translator.js
+
+      - name: 用自带词库组装汉化文件
+        run: |
+          mkdir -p ~/.antigravity-zh/translations
+          cp translations/*.json ~/.antigravity-zh/translations/
+          node src/build.js vendor/antigravity-cn-community
+          node --check ~/.antigravity-zh/zh-web.js
+          node -e "const d=require(require('os').homedir()+'/.antigravity-zh/zh-main-dict.json'); if(Object.keys(d).length<1000) process.exit(1)"
+
+      - name: 安装检查用的 fuse 读取脚本可运行
+        run: |
+          printf 'xxdL7pKGdnNz796PbbjQWNKmHXBZaB9tsX\x01\x0811011' > fuse.bin
+          test "$(node src/check-fuse.js fuse.bin)" = "1"
+
+  macos-agent:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 编译 macOS 后台代理
+        run: swiftc -O src/agent.swift -o agz-agent

@@ -2,7 +2,13 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)
+[![check](https://github.com/qzuser123-eng/antigravity-zh/actions/workflows/check.yml/badge.svg)](https://github.com/qzuser123-eng/antigravity-zh/actions/workflows/check.yml)
 [![GitHub release](https://img.shields.io/github/v/release/qzuser123-eng/antigravity-zh)](https://github.com/qzuser123-eng/antigravity-zh/releases)
+[![Downloads](https://img.shields.io/github/downloads/qzuser123-eng/antigravity-zh/total)](https://github.com/qzuser123-eng/antigravity-zh/releases)
+![Antigravity 2.36 macOS 已测试](https://img.shields.io/badge/Antigravity-2.36%20macOS%20%E5%B7%B2%E6%B5%8B%E8%AF%95-blue)
+[![Last commit](https://img.shields.io/github/last-commit/qzuser123-eng/antigravity-zh)](https://github.com/qzuser123-eng/antigravity-zh/commits/main)
+[![Issues](https://img.shields.io/github/issues/qzuser123-eng/antigravity-zh)](https://github.com/qzuser123-eng/antigravity-zh/issues)
+[![Stars](https://img.shields.io/github/stars/qzuser123-eng/antigravity-zh?style=social)](https://github.com/qzuser123-eng/antigravity-zh/stargazers)
 
 **不改签名的 Antigravity 中文汉化（macOS / Windows）**
 
