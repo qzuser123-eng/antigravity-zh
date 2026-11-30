@@ -1,18 +1,21 @@
-// antigravity-zh-mac: 把 payload.js 送进 Antigravity 主进程。
+// antigravity-zh: 把 payload.js 送进 Antigravity 主进程（macOS / Windows 通用）。
 // 用法: <Antigravity 可执行文件> (以 ELECTRON_RUN_AS_NODE=1 运行) inject.mjs <主进程 PID>
 //
-// 步骤：发 SIGUSR1 让主进程打开 Node 调试接口（只监听 127.0.0.1:9229）
+// 步骤：让主进程打开 Node 调试接口（只监听 127.0.0.1:9229；macOS 发 SIGUSR1，
+//      Windows 用 Node 自带的 process._debugProcess，效果相同）
 //      → 确认连上的是目标进程 → 执行 payload.js → 立刻关闭调试接口。
 import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
+import { join } from 'node:path';
 
 const pid = Number(process.argv[2]);
 if (!Number.isInteger(pid) || pid <= 0) { console.error('usage: inject.mjs <pid>'); process.exit(2); }
-const payload = readFileSync(homedir() + '/.antigravity-zh/payload.js', 'utf8');
+const payload = readFileSync(join(homedir(), '.antigravity-zh', 'payload.js'), 'utf8');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(new Date().toISOString(), 'pid', pid, ...a);
 
-process.kill(pid, 'SIGUSR1');
+if (process.platform === 'win32') process._debugProcess(pid);
+else process.kill(pid, 'SIGUSR1');
 let wsUrl;
 for (let i = 0; i < 50 && !wsUrl; i++) {
   await sleep(200);

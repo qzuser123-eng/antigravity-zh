@@ -1,6 +1,6 @@
 # antigravity-zh-mac
 
-**不改签名的 Antigravity 中文汉化（macOS）**
+**不改签名的 Antigravity 中文汉化（macOS / Windows）**
 
 直接点原来的 Antigravity 图标，界面、菜单栏、系统弹窗就是中文。
 不修改 `Antigravity.app` 里的任何文件，Google 的代码签名保持完好，自动更新照常工作。
@@ -22,13 +22,24 @@
 
 ## 安装
 
-要求：macOS、已安装 Antigravity、Xcode 命令行工具（没有的话先运行 `xcode-select --install`）。
+### macOS
+
+要求：已安装 Antigravity、Xcode 命令行工具（没有的话先运行 `xcode-select --install`）。
 
 ```bash
 git clone https://github.com/qzuser123-eng/antigravity-zh-mac.git
 cd antigravity-zh-mac
 bash install.sh
 ```
+
+### Windows
+
+要求：Windows 10 / 11、已安装 Antigravity。不需要管理员权限，也不需要装其他软件。
+
+> Windows 版是新加的，还没有在装了 Antigravity 的 Windows 电脑上完整测试过。遇到问题请提 Issue，并附上 `%USERPROFILE%\.antigravity-zh\agent.log`。
+
+1. 下载本仓库（`git clone`，或在 GitHub 页面点 Code → Download ZIP 后解压）。
+2. 双击 `windows\install.cmd`。
 
 装完后，退出并重新打开 Antigravity。
 
@@ -40,6 +51,12 @@ bash install.sh
 bash ~/.antigravity-zh/update.sh
 ```
 
+Windows：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.antigravity-zh\update.ps1"
+```
+
 然后重新打开 Antigravity。这一步需要能访问 GitHub。更新脚本会检查下载的翻译引擎里有没有联网或调用系统接口的代码，检查或组装不通过就停止，现有汉化保持不变。
 
 ## 卸载
@@ -48,22 +65,31 @@ bash ~/.antigravity-zh/update.sh
 bash ~/.antigravity-zh/uninstall.sh
 ```
 
-`Antigravity.app` 从来没有被修改过，不需要重装或还原。
+Windows：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.antigravity-zh\uninstall.ps1"
+```
+
+Antigravity 本身从来没有被修改过，不需要重装或还原。
 
 ## 工作原理
 
 1. 登录时启动一个很小的后台代理（`~/.antigravity-zh/agz-agent`）。它只监听系统的“App 已启动”通知，平时不占用 CPU，**也不会启动、重启或关闭 Antigravity**。
 2. Antigravity 被打开约 1.5 秒后，代理向它的主进程发送 `SIGUSR1`。Antigravity 的 Electron 设置允许主进程收到这个信号后打开 Node 调试接口（只监听 `127.0.0.1:9229`）。
 3. 注入脚本连上调试接口，先确认对方就是这个 Antigravity 进程，再在主进程里执行 [`src/payload.js`](src/payload.js)，然后**立即关闭调试接口**。
+   Windows 上没有 `SIGUSR1`，改用 Node 自带的 `process._debugProcess`，效果相同。
 4. `payload.js` 在 Antigravity 主进程里做两件事：
    - **网页界面**：每个窗口、框架加载时注入社区版翻译引擎和词库；
    - **菜单栏、右键菜单、系统弹窗**：Electron 每次显示菜单时都会询问“这一项显示什么文字”，在这一步返回中文；弹窗在弹出前一刻翻译标题、内容和按钮文字。Antigravity 内部的数据保持英文，它自己按英文菜单名查找菜单项的逻辑不受影响。
 
-所有文件都在 `~/.antigravity-zh/`：
+Windows 上的后台代理是 PowerShell 脚本（`agent.ps1`），通过系统的进程启动事件发现 Antigravity，放在“启动”文件夹里随登录启动（可在任务管理器的“启动应用”里关闭）。
+
+所有文件都在 `~/.antigravity-zh/`（Windows：`%USERPROFILE%\.antigravity-zh\`）：
 
 | 文件 | 作用 |
 |---|---|
-| `agz-agent` | 后台代理（由 `src/agent.swift` 编译） |
+| `agz-agent` / `agent.ps1` | 后台代理（macOS 由 `src/agent.swift` 编译；Windows 为 PowerShell 脚本） |
 | `inject.mjs`、`payload.js` | 注入脚本 |
 | `community/` | 社区词库和翻译引擎（安装时复制自 `vendor/`，`update.sh` 会换成最新版） |
 | `build.js`、`update.sh` | 组装词库、更新到社区最新版 |
@@ -73,7 +99,7 @@ bash ~/.antigravity-zh/uninstall.sh
 
 ## 已知限制
 
-- **启动时可能闪一下英文**：汉化在 Antigravity 打开约 1.5 秒后才挂上。
+- **启动时可能闪一下英文**：汉化在 Antigravity 打开约 1.5 秒后才挂上（Windows 上系统每 2 秒报告一次新进程，最多约 3.5 秒）。
 - **依赖 Antigravity 的一个 Electron 设置**（`EnableNodeCliInspectArguments`）。如果 Google 以后关掉它，汉化会失效，但 Antigravity 本身照常运行，只是变回英文。安装脚本会先检查这一项。
 - **调试接口会短暂打开**：大约 1–2 秒，只监听本机 `127.0.0.1:9229`。这段时间里，本机其他程序理论上可以连上它。和一直开着调试端口的方案相比，暴露时间短得多，但不是零。
 - **端口 9229 被占用时**（比如你正在调试别的 Node 程序），本次注入会失败。注入脚本会确认连上的是 Antigravity，不会把代码送进别的程序。重新打开 Antigravity 即可再试。
@@ -85,7 +111,7 @@ bash ~/.antigravity-zh/uninstall.sh
 - 推荐卡片等界面文字：编辑 `~/.antigravity-zh/translations/cards.json`（`[英文, 中文]` 列表，整段文字完全匹配时生效）。
 - 菜单、弹窗：编辑 `~/.antigravity-zh/translations/menus.json`（`英文: 中文`，优先于社区词库）。
 
-改完运行 `bash ~/.antigravity-zh/update.sh`，然后重新打开 Antigravity。想长期保留，也改一下仓库里 `translations/` 下的同名文件，否则重新安装会覆盖。
+改完运行更新脚本，然后重新打开 Antigravity。想长期保留，也改一下仓库里 `translations/` 下的同名文件，否则重新安装会覆盖。
 
 ## 致谢与许可
 
