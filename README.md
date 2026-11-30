@@ -150,6 +150,17 @@ Windows 上的后台代理是 PowerShell 脚本（`agent.ps1`），通过系统�
 
 改完运行更新脚本，然后重新打开 Antigravity。想长期保留，也改一下仓库里 `translations/` 下的同名文件，否则重新安装会覆盖。
 
+## 交流与反馈
+
+欢迎讨论和交流！有任何问题、想法都可以在 [Issues](https://github.com/qzuser123-eng/antigravity-zh/issues) 里提：
+
+- **遇到问题**：汉化没生效、安装失败、显示异常 → [问题反馈](https://github.com/qzuser123-eng/antigravity-zh/issues/new?template=bug_report.yml)（请附上 `agent.log` 最后几行）
+- **翻译建议**：哪里翻得不准、哪里还是英文 → [翻译建议](https://github.com/qzuser123-eng/antigravity-zh/issues/new?template=translation.yml)
+- **其他想法**：新功能、使用心得、在其他系统或版本上的测试结果 → [直接发 Issue](https://github.com/qzuser123-eng/antigravity-zh/issues/new)
+- **想直接改**：欢迎提 Pull Request
+
+觉得有用的话，点个 ⭐ Star 支持一下。
+
 ## 致谢与许可
 
 - 翻译词库和网页翻译引擎：[antigravity-cn-community/Antigravity-Chinese-Localization](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization)，MIT License。`vendor/antigravity-cn-community/` 下的文件未经修改，附有原许可证，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
