@@ -1,5 +1,5 @@
 #!/bin/bash
-# antigravity-zh-mac: 下载社区最新词库并重新组装汉化文件（可选；安装时已自带一份）。
+# antigravity-zh: 下载社区最新词库并重新组装汉化文件（可选；安装时已自带一份）。
 # 用法：bash ~/.antigravity-zh/update.sh        之后重新打开 Antigravity 生效
 # 可选：AGZ_REF=<分支/标签/提交> 指定社区仓库版本（默认 master）
 set -euo pipefail

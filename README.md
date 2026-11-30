@@ -1,4 +1,8 @@
-# antigravity-zh-mac
+# antigravity-zh
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)
+[![GitHub release](https://img.shields.io/github/v/release/qzuser123-eng/antigravity-zh)](https://github.com/qzuser123-eng/antigravity-zh/releases)
 
 **不改签名的 Antigravity 中文汉化（macOS / Windows）**
 
@@ -27,8 +31,8 @@
 要求：已安装 Antigravity、Xcode 命令行工具（没有的话先运行 `xcode-select --install`）。
 
 ```bash
-git clone https://github.com/qzuser123-eng/antigravity-zh-mac.git
-cd antigravity-zh-mac
+git clone https://github.com/qzuser123-eng/antigravity-zh.git
+cd antigravity-zh
 bash install.sh
 ```
 

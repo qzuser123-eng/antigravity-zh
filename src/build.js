@@ -1,4 +1,4 @@
-// antigravity-zh-mac: 把社区词库组装成本机使用的汉化文件。
+// antigravity-zh: 把社区词库组装成本机使用的汉化文件。
 // 用法: build.js <社区词库目录，含 dictionary.js 和 dom-translator.js>
 // 输出到 ~/.antigravity-zh/：
 //   zh-web.js          网页界面汉化（社区翻译引擎 + 社区词库 + translations/cards.json）

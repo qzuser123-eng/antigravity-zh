@@ -1,11 +1,11 @@
 #!/bin/bash
-# antigravity-zh-mac 安装脚本
+# antigravity-zh 安装脚本
 # 不修改 Antigravity.app，不影响苹果签名和自动更新。
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 DIR="$HOME/.antigravity-zh"
-LABEL="io.github.antigravity-zh-mac"
+LABEL="io.github.antigravity-zh"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 
 [ "$(uname)" = "Darwin" ] || { echo "只支持 macOS。"; exit 1; }
@@ -60,6 +60,9 @@ cat > "$PLIST" <<EOF
 </dict></plist>
 EOF
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
+# 旧名称（antigravity-zh-mac）安装的代理
+launchctl bootout "gui/$(id -u)/io.github.antigravity-zh-mac" 2>/dev/null || true
+rm -f "$HOME/Library/LaunchAgents/io.github.antigravity-zh-mac.plist"
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
 
 echo

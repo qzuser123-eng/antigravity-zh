@@ -1,0 +1,31 @@
+name: 问题反馈
+description: 汉化没生效、显示异常、安装失败等
+labels: [bug]
+body:
+  - type: dropdown
+    id: os
+    attributes:
+      label: 系统
+      options: [macOS, Windows]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Antigravity 版本
+      placeholder: 例如 2.36.0（帮助 → 关于）
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 哪里没汉化 / 报了什么错，最好附截图
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: agent.log 最后几行
+      description: macOS：~/.antigravity-zh/agent.log；Windows：%USERPROFILE%\.antigravity-zh\agent.log
+      render: text

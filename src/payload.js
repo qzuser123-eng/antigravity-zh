@@ -1,4 +1,4 @@
-// antigravity-zh-mac: runs inside Antigravity's main (Electron browser) process.
+// antigravity-zh: runs inside Antigravity's main (Electron browser) process.
 // 在 Antigravity 主进程里执行一次，之后：
 //   1. 每个窗口 / 框架加载时注入网页汉化脚本（zh-web.js，社区词库 + 翻译引擎）
 //   2. 菜单栏、右键菜单、托盘菜单、系统弹窗在显示前翻译（zh-main-dict.json）

@@ -1,4 +1,4 @@
-// antigravity-zh-mac 后台代理
+// antigravity-zh 后台代理
 // 只监听系统的“App 已启动”通知：Antigravity 被打开时把汉化注入进去。
 // 它不会启动、重启或关闭 Antigravity，平时不占用 CPU。
 import AppKit
