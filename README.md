@@ -5,7 +5,7 @@
 [![check](https://github.com/qzuser123-eng/antigravity-zh/actions/workflows/check.yml/badge.svg)](https://github.com/qzuser123-eng/antigravity-zh/actions/workflows/check.yml)
 [![GitHub release](https://img.shields.io/github/v/release/qzuser123-eng/antigravity-zh)](https://github.com/qzuser123-eng/antigravity-zh/releases)
 [![Downloads](https://img.shields.io/github/downloads/qzuser123-eng/antigravity-zh/total)](https://github.com/qzuser123-eng/antigravity-zh/releases)
-![Antigravity 2.36 macOS 已测试](https://img.shields.io/badge/Antigravity-2.36%20macOS%20%E5%B7%B2%E6%B5%8B%E8%AF%95-blue)
+![已测试 macOS | Windows](https://img.shields.io/badge/%E5%B7%B2%E6%B5%8B%E8%AF%95-macOS%20%7C%20Windows-blue)
 [![Last commit](https://img.shields.io/github/last-commit/qzuser123-eng/antigravity-zh)](https://github.com/qzuser123-eng/antigravity-zh/commits/main)
 [![Issues](https://img.shields.io/github/issues/qzuser123-eng/antigravity-zh)](https://github.com/qzuser123-eng/antigravity-zh/issues)
 [![Stars](https://img.shields.io/github/stars/qzuser123-eng/antigravity-zh?style=social)](https://github.com/qzuser123-eng/antigravity-zh/stargazers)
@@ -40,13 +40,20 @@
 
 ## 安装
 
+到 [Releases](https://github.com/qzuser123-eng/antigravity-zh/releases/latest) 下载对应系统的安装包：
+
+| 系统 | 安装包 |
+|---|---|
+| macOS | `antigravity-zh-macos.zip` |
+| Windows | `antigravity-zh-windows.zip` |
+
 ### macOS
 
 要求：已安装 Antigravity、Xcode 命令行工具（没有的话先运行 `xcode-select --install`）。
 
+解压后，在终端里进入解压出来的文件夹运行：
+
 ```bash
-git clone https://github.com/qzuser123-eng/antigravity-zh.git
-cd antigravity-zh
 bash install.sh
 ```
 
@@ -54,12 +61,24 @@ bash install.sh
 
 要求：Windows 10 / 11、已安装 Antigravity。不需要管理员权限，也不需要装其他软件。
 
-> Windows 版是新加的，还没有在装了 Antigravity 的 Windows 电脑上完整测试过。遇到问题请提 Issue，并附上 `%USERPROFILE%\.antigravity-zh\agent.log`。
+1. 右键下载的 zip →“全部解压缩”。
+2. 打开解压出来的文件夹，双击 `install.cmd`。
+   如果弹出“Windows 已保护你的电脑”，点“更多信息”→“仍要运行”。
 
-1. 下载本仓库（`git clone`，或在 GitHub 页面点 Code → Download ZIP 后解压）。
-2. 双击 `windows\install.cmd`。
+装完后，退出并重新打开 Antigravity。遇到问题请提 Issue，并附上 `agent.log`
+（macOS：`~/.antigravity-zh/agent.log`；Windows：`%USERPROFILE%\.antigravity-zh\agent.log`）。
 
-装完后，退出并重新打开 Antigravity。
+<details>
+<summary>用 git 安装</summary>
+
+```bash
+git clone https://github.com/qzuser123-eng/antigravity-zh.git
+cd antigravity-zh
+bash install.sh            # macOS
+install.cmd                # Windows（或直接双击）
+```
+
+</details>
 
 ## 更新词库
 
