@@ -1,3 +1,5 @@
+<div align="center">
+
 # antigravity-zh
 
 **简体中文** | [English](README.en.md)
@@ -13,6 +15,8 @@
 [![Stars](https://img.shields.io/github/stars/qzuser123-eng/antigravity-zh?style=social)](https://github.com/qzuser123-eng/antigravity-zh/stargazers)
 
 **不改签名的 Antigravity 中文汉化（macOS / Windows）**
+
+</div>
 
 直接点原来的 Antigravity 图标，界面、菜单栏、系统弹窗就是中文。
 不修改 `Antigravity.app` 里的任何文件，Google 的代码签名保持完好，自动更新照常工作。

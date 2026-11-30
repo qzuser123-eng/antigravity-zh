@@ -1,3 +1,5 @@
+<div align="center">
+
 # antigravity-zh
 
 [简体中文](README.md) | **English**
@@ -13,6 +15,8 @@
 [![Stars](https://img.shields.io/github/stars/qzuser123-eng/antigravity-zh?style=social)](https://github.com/qzuser123-eng/antigravity-zh/stargazers)
 
 **Simplified Chinese localization for Google Antigravity that keeps the code signature intact (macOS / Windows)**
+
+</div>
 
 Click the original Antigravity icon and the UI, menu bar and system dialogs are in Chinese.
 No file inside the Antigravity app is modified, so Google's code signature stays valid and auto-update keeps working.
