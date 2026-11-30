@@ -1,5 +1,7 @@
 # antigravity-zh
 
+**简体中文** | [English](README.en.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)
 [![check](https://github.com/qzuser123-eng/antigravity-zh/actions/workflows/check.yml/badge.svg)](https://github.com/qzuser123-eng/antigravity-zh/actions/workflows/check.yml)
