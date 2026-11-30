@@ -19,6 +19,14 @@
 > [antigravity-cn-community/Antigravity-Chinese-Localization](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization)（MIT），
 > 仓库里附带了一份固定版本（[`vendor/antigravity-cn-community/`](vendor/antigravity-cn-community/)），安装不需要联网。
 
+## 效果
+
+| 主页 | 自定义（扩展市场） |
+|---|---|
+| ![主页](docs/screenshot-home.png) | ![自定义](docs/screenshot-customize.png) |
+
+<sub>Antigravity 2.36.0，macOS。截图里的用户名和对话记录已遮挡。</sub>
+
 ## 和其他汉化方式的区别
 
 | | 替换 app.asar 的汉化 | 启动器 + 常开调试端口的汉化 | **本项目** |
