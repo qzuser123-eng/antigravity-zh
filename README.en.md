@@ -126,7 +126,7 @@ Antigravity itself was never modified, so there is nothing to reinstall or resto
    - **Web UI**: injects the community translation engine and dictionary into every window and frame as it loads;
    - **Menu bar, context menus, system dialogs**: every time Electron shows a menu it asks JavaScript what text each item should display, and Chinese is returned at that step; dialogs get their title, message and button text translated right before they appear. Antigravity's internal data stays in English, so its own logic that looks up menu items by English label is unaffected.
 
-On Windows the background agent is a PowerShell script (`agent.ps1`). It detects Antigravity through the system's process-start events and runs from the Startup folder at login (you can disable it under "Startup apps" in Task Manager).
+On Windows the background agent is a PowerShell script (`agent.ps1`). Every 2 s it checks for a newly opened Antigravity, injects once its window appears, and retries automatically on failure. It is registered in the current user's run-at-login list and starts automatically after you sign in (visible and can be disabled under "Startup apps" in Task Manager).
 
 All files live in `~/.antigravity-zh/` (Windows: `%USERPROFILE%\.antigravity-zh\`):
 
@@ -142,7 +142,7 @@ All files live in `~/.antigravity-zh/` (Windows: `%USERPROFILE%\.antigravity-zh\
 
 ## Known limitations
 
-- **Brief flash of English at launch**: the localization hooks in about 1.5 s after Antigravity opens (on Windows the system reports new processes every 2 s, so up to about 3.5 s).
+- **Brief flash of English at launch**: the localization hooks in about 1.5 s after Antigravity opens (on Windows it waits for the window to appear, plus up to 2 s between checks).
 - **Depends on one Electron setting in Antigravity** (`EnableNodeCliInspectArguments`). If Google turns it off in the future, the localization stops working, but Antigravity keeps running normally, just in English. The install script checks this first.
 - **The inspector is briefly open**: about 1–2 s, listening only on the local `127.0.0.1:9229`. During that window, other programs on the same machine could in theory connect to it. Far shorter exposure than an always-open debug port, but not zero.
 - **If port 9229 is in use** (for example while you debug another Node program), that injection fails. The inject script verifies it is talking to Antigravity and never sends code into another program. Reopen Antigravity to try again.

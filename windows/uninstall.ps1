@@ -3,6 +3,7 @@
 . (Join-Path $PSScriptRoot 'common.ps1')
 Stop-AgzAgent
 Remove-Item -LiteralPath $AgzStartup -ErrorAction SilentlyContinue
+Remove-ItemProperty -Path $AgzRunKey -Name $AgzRunName -ErrorAction SilentlyContinue
 Set-Location $env:USERPROFILE
 Remove-Item -LiteralPath $AgzDir -Recurse -Force -ErrorAction SilentlyContinue
 Write-Host '已卸载。正开着的 Antigravity 重新打开后恢复英文。'

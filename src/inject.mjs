@@ -14,8 +14,10 @@ const payload = readFileSync(join(homedir(), '.antigravity-zh', 'payload.js'), '
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(new Date().toISOString(), 'pid', pid, ...a);
 
-if (process.platform === 'win32') process._debugProcess(pid);
-else process.kill(pid, 'SIGUSR1');
+try {
+  if (process.platform === 'win32') process._debugProcess(pid);
+  else process.kill(pid, 'SIGUSR1');
+} catch (e) { log('cannot open inspector yet:', e.message); process.exit(1); }
 let wsUrl;
 for (let i = 0; i < 50 && !wsUrl; i++) {
   await sleep(200);

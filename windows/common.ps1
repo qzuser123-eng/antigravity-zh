@@ -1,6 +1,8 @@
 ﻿# antigravity-zh Windows 公共函数（由其他脚本引用）
 $AgzDir = Join-Path $env:USERPROFILE '.antigravity-zh'
-$AgzStartup = Join-Path ([Environment]::GetFolderPath('Startup')) 'antigravity-zh.lnk'
+$AgzStartup = Join-Path ([Environment]::GetFolderPath('Startup')) 'antigravity-zh.lnk'   # 旧版本用的启动项
+$AgzRunKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+$AgzRunName = 'antigravity-zh'
 
 function Find-Antigravity {
   $c = @()

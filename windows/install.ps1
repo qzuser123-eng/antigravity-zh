@@ -30,19 +30,20 @@ if ($b.Code -ne 0) { Write-Host '组装失败。'; exit 1 }
 
 Write-Host '3/4 设置登录时启动后台代理'
 $conhost = Join-Path $env:WINDIR 'System32\conhost.exe'
+$psExe = Join-Path $PSHOME 'powershell.exe'
 $psArgs = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$(Join-Path $AgzDir 'agent.ps1')`""
-$sc = (New-Object -ComObject WScript.Shell).CreateShortcut($AgzStartup)
 if (Test-Path $conhost) {   # conhost --headless：不弹出黑色窗口
-  $sc.TargetPath = $conhost; $sc.Arguments = "--headless powershell.exe $psArgs"
+  $exeToRun = $conhost; $argsToRun = "--headless `"$psExe`" $psArgs"
 } else {
-  $sc.TargetPath = 'powershell.exe'; $sc.Arguments = $psArgs
+  $exeToRun = $psExe; $argsToRun = $psArgs
 }
-$sc.WindowStyle = 7
-$sc.Description = 'Antigravity 中文汉化后台代理'
-$sc.Save()
+# 写到当前用户的“登录时运行”列表（HKCU\...\Run），不需要管理员权限
+New-Item -Path $AgzRunKey -Force -ErrorAction SilentlyContinue | Out-Null
+Set-ItemProperty -Path $AgzRunKey -Name $AgzRunName -Value "`"$exeToRun`" $argsToRun"
+Remove-Item -LiteralPath $AgzStartup -ErrorAction SilentlyContinue   # 清理旧版本的启动文件夹快捷方式
 
 Write-Host '4/4 启动后台代理'
-Start-Process -FilePath $sc.TargetPath -ArgumentList $sc.Arguments -WindowStyle Hidden
+Start-Process -FilePath $exeToRun -ArgumentList $argsToRun -WindowStyle Hidden
 
 Write-Host ''
 Write-Host '安装完成。现在直接打开 Antigravity 就是中文。'
